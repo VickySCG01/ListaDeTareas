@@ -1,11 +1,12 @@
 package com.santacruz.listadetareas.data
 
 import androidx.room.*
+import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface TaskDao{
-    @Query("SELECT * FROM Tasks")
-    suspend fun getTasks(): List<TaskEntity>
+interface TaskDao {
+    @Query("SELECT * FROM tasks")
+    fun getTasks(): Flow<List<TaskEntity>>
 
     @Insert
     suspend fun insertTask(task: TaskEntity)
